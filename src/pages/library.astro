@@ -40,12 +40,17 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 ];
 ---
 
-<Layout title={`Archive — ${site.name}`}>
+<Layout
+	title={`Library — ${site.name}`}
+	description="Preview of the planned Regal State library: placeholder titles and artwork for layout preview."
+>
 	<div class="page">
-		<SiteHeader current="archive" />
+		<SiteHeader current="library" />
 
 		<main class="sheet">
-			<nav class="filters" aria-label="Filter the archive">
+			<p class="sheet-note mono">Placeholder library — sample titles and artwork for layout preview</p>
+
+			<nav class="filters" aria-label="Filter the library">
 				{
 					filters.map((filter) => (
 						<button
@@ -72,11 +77,13 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 							{tile.href ? (
 								<a class="tile-link" href={tile.href}>
 									<span class="tile-plate" aria-hidden="true" />
+									<span class="tile-chip mono">Placeholder</span>
 									<span class="tile-title">{tile.title}</span>
 								</a>
 							) : (
 								<div class="tile-link">
 									<span class="tile-plate" aria-hidden="true" />
+									<span class="tile-chip mono">Placeholder</span>
 									<span class="tile-title">{tile.title}</span>
 								</div>
 							)}
@@ -108,8 +115,15 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 <style>
 	.sheet {
 		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-rows: auto auto minmax(0, 1fr);
 		min-height: 0;
+	}
+
+	.sheet-note {
+		margin: 0;
+		padding: clamp(10px, 1.4vw, 14px) clamp(16px, 3vw, 40px) 0;
+		color: var(--accent-ink);
+		font-size: 0.58rem;
 	}
 
 	.filters {
@@ -170,6 +184,7 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 	}
 
 	.tile-link {
+		position: relative;
 		display: grid;
 		grid-template-rows: minmax(0, 1fr) auto;
 		height: 100%;
@@ -182,6 +197,20 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 		background: var(--texture, #1a1512) center / cover no-repeat;
 		filter: saturate(0.72);
 		transition: filter 240ms ease;
+	}
+
+	.tile-chip {
+		position: absolute;
+		top: 0.55rem;
+		left: 0.55rem;
+		z-index: 1;
+		padding: 0.2rem 0.42rem;
+		border: 1px solid rgba(207, 116, 64, 0.55);
+		background: rgba(10, 8, 7, 0.82);
+		color: var(--accent-ink);
+		font-size: 0.52rem;
+		line-height: 1;
+		pointer-events: none;
 	}
 
 	.tile-link:hover .tile-plate {

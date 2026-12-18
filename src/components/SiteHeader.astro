@@ -1,13 +1,13 @@
 ---
 interface Props {
-	current?: 'home' | 'archive' | 'watch' | 'pricing' | 'about';
+	current?: 'home' | 'library' | 'watch' | 'pricing' | 'about';
 }
 
 const { current } = Astro.props;
 
 const links = [
 	{ id: 'home', href: '/home', label: 'Home' },
-	{ id: 'archive', href: '/archive', label: 'Archive' },
+	{ id: 'library', href: '/library', label: 'Library' },
 	{ id: 'pricing', href: '/pricing', label: 'Pricing' },
 	{ id: 'about', href: '/about', label: 'About' },
 ] as const;
@@ -17,8 +17,8 @@ const links = [
 	<div class="preview-bar" role="note">
 		<span class="preview-bar-tag mono">Pre-launch preview</span>
 		<span class="preview-bar-copy">
-			Memberships, payments and signup are not live yet. Pricing, member counts and testimonials are
-			placeholders.
+			Memberships, payments and signup are not live yet. Videos, pricing, member counts and
+			testimonials are placeholders.
 		</span>
 	</div>
 
