@@ -16,7 +16,10 @@ const waitlistHref = `mailto:${site.email}?subject=${encodeURIComponent('Regal S
 
 		<main class="pricing-main">
 			<header class="intro">
-				<p class="intro-eyebrow mono">Coming soon</p>
+				<p class="coming-soon-badge">
+					<span class="coming-soon-dot" aria-hidden="true"></span>
+					Coming soon
+				</p>
 				<h1 class="intro-title">Membership</h1>
 				<p class="intro-note mono">Preview of planned tiers — signup and checkout are not live</p>
 			</header>
@@ -86,9 +89,33 @@ const waitlistHref = `mailto:${site.email}?subject=${encodeURIComponent('Regal S
 		text-align: center;
 	}
 
-	.intro-eyebrow {
+	.coming-soon-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 		margin: 0;
-		color: var(--accent-ink);
+		padding: 0.5rem 1.05rem;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--bg);
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		box-shadow:
+			0 0 0 1px rgba(207, 116, 64, 0.25),
+			0 0 28px rgba(207, 116, 64, 0.28);
+	}
+
+	.coming-soon-dot {
+		width: 0.48rem;
+		height: 0.48rem;
+		border-radius: 50%;
+		background: var(--bg);
+		box-shadow: 0 0 0 3px rgba(14, 11, 9, 0.18);
 	}
 
 	.intro-title {
@@ -221,17 +248,23 @@ const waitlistHref = `mailto:${site.email}?subject=${encodeURIComponent('Regal S
 	}
 
 	.tier-status {
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		margin: 0;
-		padding: 0.85rem 1rem;
-		border: 1px dashed var(--hairline-strong);
-		color: var(--muted);
+		padding: 0.8rem 1rem;
+		border: 1px solid rgba(207, 116, 64, 0.6);
+		background: rgba(207, 116, 64, 0.14);
+		color: var(--accent-ink);
+		font-size: 0.64rem;
+		font-weight: 600;
 		text-align: center;
 	}
 
 	.tier-featured .tier-status {
 		border-color: var(--accent);
-		background: rgba(207, 116, 64, 0.14);
-		color: var(--accent-ink);
+		background: var(--accent);
+		color: var(--bg);
 	}
 
 	.waitlist {
