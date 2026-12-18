@@ -47,7 +47,6 @@ export const pricingTiers: PricingTier[] = [
 		price: '£150',
 		priceNote: 'per month, or £1,000 per year',
 		features: [
-			"Monthly private Q&A's",
 			'Help develop future essay topics',
 			'End-credits attribution',
 		],
