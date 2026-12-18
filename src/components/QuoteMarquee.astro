@@ -9,7 +9,8 @@ const rows = testimonialRows.map((items, index) => ({
 }));
 ---
 
-<section class="marquee" aria-label="What people say about Regal State">
+<section class="marquee" aria-label="Sample testimonials for layout preview">
+	<p class="marquee-note mono">Sample testimonials — placeholder copy, not real reviews</p>
 	{
 		rows.map((row) => (
 			<div class="marquee-row" data-direction={row.direction} style={`--duration:${row.duration}s`}>
@@ -32,6 +33,14 @@ const rows = testimonialRows.map((items, index) => ({
 		gap: var(--gap);
 		width: 100%;
 		overflow: hidden;
+	}
+
+	.marquee-note {
+		margin: 0;
+		padding: 0 clamp(16px, 3vw, 40px);
+		color: var(--accent-ink);
+		font-size: 0.58rem;
+		text-align: center;
 	}
 
 	.marquee-row {

@@ -12,23 +12,67 @@ const links = [
 ] as const;
 ---
 
-<header class="site-header">
-	<a class="brand" href="/home" aria-label="Regal State home">
-		<img src="/LOGO_1.svg" alt="Regal State" />
-	</a>
+<div class="site-top">
+	<div class="preview-bar" role="note">
+		<span class="preview-bar-tag mono">Pre-launch preview</span>
+		<span class="preview-bar-copy">
+			Memberships, payments and email signup are not live yet. Member counts and testimonials are
+			placeholders.
+		</span>
+	</div>
 
-	<nav class="site-nav" aria-label="Primary">
-		{
-			links.map((link) => (
-				<a href={link.href} aria-current={current === link.id ? 'page' : undefined}>
-					{link.label}
-				</a>
-			))
-		}
-	</nav>
-</header>
+	<header class="site-header">
+		<a class="brand" href="/home" aria-label="Regal State home">
+			<img src="/LOGO_1.svg" alt="Regal State" />
+		</a>
+
+		<nav class="site-nav" aria-label="Primary">
+			{
+				links.map((link) => (
+					<a href={link.href} aria-current={current === link.id ? 'page' : undefined}>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+	</header>
+</div>
 
 <style>
+	.site-top {
+		display: grid;
+	}
+
+	.preview-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem 0.75rem;
+		padding: 0.45rem clamp(16px, 3vw, 40px);
+		border-bottom: 1px solid rgba(207, 116, 64, 0.4);
+		background: rgba(207, 116, 64, 0.14);
+		text-align: center;
+	}
+
+	.preview-bar-tag {
+		flex: none;
+		padding: 0.18rem 0.45rem;
+		border: 1px solid rgba(207, 116, 64, 0.55);
+		color: var(--accent-ink);
+		font-size: 0.56rem;
+		white-space: nowrap;
+	}
+
+	.preview-bar-copy {
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: 0.62rem;
+		font-weight: 400;
+		line-height: 1.45;
+		letter-spacing: 0.03em;
+	}
+
 	.site-header {
 		display: flex;
 		align-items: center;

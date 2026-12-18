@@ -18,6 +18,7 @@ const { testimonial } = Astro.props;
 			<span class="quote-name">{testimonial.name}</span>
 			<span class="quote-handle">{testimonial.handle}</span>
 		</span>
+		<span class="quote-sample mono">Sample</span>
 	</figcaption>
 	<blockquote class="quote-body">
 		<p>{testimonial.quote}</p>
@@ -77,6 +78,16 @@ const { testimonial } = Astro.props;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+
+	.quote-sample {
+		flex: none;
+		margin-left: auto;
+		padding: 0.16rem 0.4rem;
+		border: 1px solid rgba(207, 116, 64, 0.42);
+		color: var(--accent-ink);
+		font-size: 0.52rem;
+		line-height: 1;
 	}
 
 	.quote-body {
