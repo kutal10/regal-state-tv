@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+	title={`About — ${site.name}`}
+	description="About Regal State: a pre-launch documentary project operated by Rahul in the United Kingdom."
+>
+	<div class="about">
+		<SiteHeader current="about" />
+
+		<main class="about-main">
+			<p class="about-copy">
+				Regal State is a pre-launch documentary project operated by Rahul in the United Kingdom. It is
+				an independent publication, separate from any other employment or business, and memberships
+				are not yet open. For questions or complaints, contact
+				<a href={`mailto:${site.email}`}>{site.email}</a>. Full legal entity and registered business
+				address details will be published here before memberships open.
+			</p>
+		</main>
+	</div>
+</Layout>
+
+<style>
+	.about {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		min-height: 100svh;
+	}
+
+	.about-main {
+		display: grid;
+		place-items: center;
+		padding: clamp(2rem, 6vh, 4rem) clamp(16px, 3vw, 40px);
+	}
+
+	.about-copy {
+		max-width: 62ch;
+		margin: 0;
+		color: var(--muted);
+		font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+		line-height: 1.65;
+		text-align: center;
+		text-wrap: pretty;
+	}
+
+	.about-copy a {
+		color: var(--accent-ink);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+</style>

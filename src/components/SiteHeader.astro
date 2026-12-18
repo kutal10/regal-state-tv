@@ -1,6 +1,6 @@
 ---
 interface Props {
-	current?: 'home' | 'archive' | 'watch' | 'pricing';
+	current?: 'home' | 'archive' | 'watch' | 'pricing' | 'about';
 }
 
 const { current } = Astro.props;
@@ -9,6 +9,7 @@ const links = [
 	{ id: 'home', href: '/home', label: 'Home' },
 	{ id: 'archive', href: '/archive', label: 'Archive' },
 	{ id: 'pricing', href: '/pricing', label: 'Pricing' },
+	{ id: 'about', href: '/about', label: 'About' },
 ] as const;
 ---
 
