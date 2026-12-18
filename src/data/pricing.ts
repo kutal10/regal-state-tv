@@ -50,7 +50,6 @@ export const pricingTiers: PricingTier[] = [
 			"Monthly private Q&A's",
 			'Help develop future essay topics',
 			'End-credits attribution',
-			'Direct messaging access',
 		],
 		cta: { label: 'Claim a founding seat', href: '#' },
 		featured: true,
