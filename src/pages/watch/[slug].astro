@@ -78,6 +78,7 @@ const hasNotes =
 			<div class="stage-head">
 				<div class="title-row">
 					<h1 class="work-title">{artifact.title}</h1>
+					<span class="work-placeholder mono">Placeholder</span>
 					<button class="seen-toggle mono" type="button" id="seen-toggle" aria-pressed="false">
 						<svg class="seen-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 							<circle class="seen-ring" cx="8" cy="8" r="6.6" />
@@ -275,6 +276,17 @@ const hasNotes =
 		line-height: 1.04;
 		letter-spacing: -0.025em;
 		text-wrap: balance;
+	}
+
+	.work-placeholder {
+		flex: none;
+		padding: 0.28rem 0.55rem;
+		border: 1px solid rgba(207, 116, 64, 0.55);
+		border-radius: 999px;
+		background: rgba(207, 116, 64, 0.14);
+		color: var(--accent-ink);
+		font-size: 0.56rem;
+		line-height: 1;
 	}
 
 	.work-meta {

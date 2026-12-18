@@ -67,7 +67,7 @@ export const inquiries: Inquiry[] = [
 		slug: 'repetition',
 		question: 'Why do artists repeat themselves?',
 		line: 'Essays on motifs, obsession, seriality, and sampling — repetition as a form of thinking, not a failure of imagination.',
-		artifactSlugs: ['the-serial-impulse', 'notes-on-motifs', 'on-standing-still'],
+		artifactSlugs: ['taylor-swift', 'niall-horan', 'joni-mitchell'],
 		openThreads: [
 			'Is a motif discovered or installed?',
 			'Where seriality becomes mannerism',
@@ -77,7 +77,7 @@ export const inquiries: Inquiry[] = [
 		slug: 'visible-technique',
 		question: 'What happens when technique becomes visible?',
 		line: 'Essays on editing, brushwork, virtuosity, and production — the moment the hand stops hiding.',
-		artifactSlugs: ['the-serial-impulse', 'grain-and-control', 'on-standing-still'],
+		artifactSlugs: ['taylor-swift', 'david-bowie', 'joni-mitchell'],
 		openThreads: [
 			'Can a cut be honest?',
 			'Virtuosity as a mask for doubt',
@@ -87,7 +87,7 @@ export const inquiries: Inquiry[] = [
 		slug: 'ugliness',
 		question: 'Can ugliness be beautiful?',
 		line: 'Essays connecting punk, brutalism, distortion, and wear — value systems that begin where polish ends.',
-		artifactSlugs: ['against-polish'],
+		artifactSlugs: ['fleetwood-mac'],
 		openThreads: [
 			'Distress: evidence or costume?',
 			'Who is permitted to be rough?',
@@ -97,7 +97,7 @@ export const inquiries: Inquiry[] = [
 
 export const artifacts: Artifact[] = [
 	{
-		slug: 'the-serial-impulse',
+		slug: 'taylor-swift',
 		title: 'Taylor Swift',
 		kind: 'video',
 		state: 'rough',
@@ -111,9 +111,9 @@ export const artifacts: Artifact[] = [
 		triggeredBy:
 			'Hearing a callback in a later song and wondering whether it was a sequel, a memory, or a promise.',
 		references: [
-			{ label: 'Taylor Swift — The Eras Tour', meta: 'concert film, 2023' },
-			{ label: 'Taylor Swift — folklore', meta: 'album, 2020' },
-			{ label: 'Dolly Parton — storytellers', meta: 'songwriting' },
+			{ label: 'Placeholder reference', meta: 'album' },
+			{ label: 'Placeholder reference', meta: 'concert film' },
+			{ label: 'Placeholder reference', meta: 'interview' },
 		],
 		rejected: [
 			'A chart-by-chart timeline — too much data, too little argument',
@@ -126,7 +126,7 @@ export const artifacts: Artifact[] = [
 		nextMove: 'Follow the thread into the bridge — where the repeated line finally changes meaning.',
 	},
 	{
-		slug: 'notes-on-motifs',
+		slug: 'niall-horan',
 		title: 'Niall Horan',
 		kind: 'note',
 		state: 'rough',
@@ -139,11 +139,11 @@ export const artifacts: Artifact[] = [
 		triggeredBy:
 			'Hearing a quiet acoustic track fill a room without raising its voice, and wanting to know how it was built.',
 		references: [
-			{ label: 'Niall Horan — Flicker', meta: 'album, 2017' },
-			{ label: 'Niall Horan — Heartbreak Weather', meta: 'album, 2020' },
+			{ label: 'Placeholder reference', meta: 'album' },
+			{ label: 'Placeholder reference', meta: 'interview' },
 		],
 		rejected: [
-			'A boy-band retrospective — too broad, and it missed the solo work',
+			'A career-wide retrospective — too broad, and it buried the quieter songs',
 		],
 		openQuestions: [
 			'Can restraint carry a stadium?',
@@ -152,7 +152,7 @@ export const artifacts: Artifact[] = [
 		nextMove: 'Listen to the quietest verse in the catalogue until it says why it works.',
 	},
 	{
-		slug: 'grain-and-control',
+		slug: 'david-bowie',
 		title: 'David Bowie',
 		kind: 'video',
 		state: 'released',
@@ -164,13 +164,13 @@ export const artifacts: Artifact[] = [
 			"A conversation on texture, persona, and control in David Bowie's work — what a voice, a costume, and a production choice promise, and what they can fake.",
 		questions: ['visible-technique', 'ugliness'],
 		triggeredBy:
-			'An argument about whether the Berlin recordings still sound handmade, held in a kitchen, unresolved.',
+			'An argument about whether a sparse studio recording still sounds handmade, held in a kitchen, unresolved.',
 		references: [
-			{ label: 'David Bowie — Low', meta: 'album, 1977' },
-			{ label: 'David Bowie — “Heroes”', meta: 'album, 1977' },
-			{ label: 'Brian Eno — Ambient 1: Music for Airports', meta: 'album, 1978' },
+			{ label: 'Placeholder reference', meta: 'album' },
+			{ label: 'Placeholder reference', meta: 'studio note' },
+			{ label: 'Placeholder reference', meta: 'interview' },
 		],
-		contradicts: { slug: 'against-polish', label: 'Fleetwood Mac' },
+		contradicts: { slug: 'fleetwood-mac', label: 'Fleetwood Mac' },
 		rejected: [
 			'A costume gallery — the images argued louder than the music',
 			'A list of alter egos — the personas started to blur together',
@@ -182,7 +182,7 @@ export const artifacts: Artifact[] = [
 		nextMove: 'Push the artificial-grain thread until it meets Fleetwood Mac on its own ground.',
 	},
 	{
-		slug: 'against-polish',
+		slug: 'fleetwood-mac',
 		title: 'Fleetwood Mac',
 		kind: 'video',
 		state: 'released',
@@ -191,16 +191,16 @@ export const artifacts: Artifact[] = [
 		duration: '18 min',
 		date: '2026-06-20',
 		summary:
-			'Rumours, friction, and the sound of a band turning personal chaos into meticulous pop — on roughness that is earned and smoothness that hides the seams.',
+			'Personal friction, and the sound of a band turning chaos into meticulous pop — on roughness that is earned and smoothness that hides the seams.',
 		questions: ['ugliness'],
 		triggeredBy:
 			'Hearing a studio take fall apart and preferring the version that somehow survives.',
 		references: [
-			{ label: 'Fleetwood Mac — Rumours', meta: 'album, 1977' },
-			{ label: 'Fleetwood Mac — Tusk', meta: 'album, 1979' },
-			{ label: 'Reyner Banham — The New Brutalism', meta: 'essay, 1955' },
+			{ label: 'Placeholder reference', meta: 'album' },
+			{ label: 'Placeholder reference', meta: 'studio note' },
+			{ label: 'Placeholder reference', meta: 'essay' },
 		],
-		contradicts: { slug: 'grain-and-control', label: 'David Bowie' },
+		contradicts: { slug: 'david-bowie', label: 'David Bowie' },
 		rejected: [
 			'A break-up timeline — the gossip drowned out the sound',
 			'A gear breakdown — the equipment won too easily',
@@ -212,7 +212,7 @@ export const artifacts: Artifact[] = [
 		nextMove: 'Test the claim against David Bowie — is distortion just another kind of polish?',
 	},
 	{
-		slug: 'on-standing-still',
+		slug: 'joni-mitchell',
 		title: 'Joni Mitchell',
 		kind: 'conversation',
 		state: 'released',
@@ -224,11 +224,11 @@ export const artifacts: Artifact[] = [
 			'A long conversation on Joni Mitchell’s open tunings, painterly chords, and a body of work that keeps returning to the same questions of love, landscape, and time.',
 		questions: ['repetition', 'visible-technique'],
 		triggeredBy:
-			'Listening to Blue and Hejira back to back on a train as the same sky kept changing.',
+			'Listening to two records back to back on a train as the same sky kept changing.',
 		references: [
-			{ label: 'Joni Mitchell — Blue', meta: 'album, 1971' },
-			{ label: 'Joni Mitchell — Hejira', meta: 'album, 1976' },
-			{ label: 'Agnes Martin — writings', meta: 'lectures, 1970s' },
+			{ label: 'Placeholder reference', meta: 'album' },
+			{ label: 'Placeholder reference', meta: 'interview' },
+			{ label: 'Placeholder reference', meta: 'archive' },
 		],
 		rejected: [
 			'A tidy album-by-album timeline — it flattened a restless catalogue',
@@ -243,7 +243,7 @@ export const artifacts: Artifact[] = [
 
 export const ideas: Idea[] = [
 	{
-		slug: 'rooms-that-remember',
+		slug: 'frank-ocean',
 		title: 'Frank Ocean',
 		state: 'idea',
 		texture: 7,
@@ -251,7 +251,7 @@ export const ideas: Idea[] = [
 		questions: ['repetition', 'ugliness'],
 	},
 	{
-		slug: 'the-unread-margin',
+		slug: 'radiohead',
 		title: 'Radiohead',
 		state: 'idea',
 		texture: 13,
@@ -259,7 +259,7 @@ export const ideas: Idea[] = [
 		questions: ['visible-technique'],
 	},
 	{
-		slug: 'slow-tv-fast-world',
+		slug: 'the-beatles',
 		title: 'The Beatles',
 		state: 'idea',
 		texture: 21,
