@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Gate from '../components/Gate.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import {
@@ -43,8 +42,6 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 ---
 
 <Layout title={`Archive — ${site.name}`}>
-	<Gate email={site.email} />
-
 	<div class="page">
 		<SiteHeader current="archive" />
 

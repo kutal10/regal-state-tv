@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Gate from '../../components/Gate.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
@@ -73,8 +72,6 @@ const hasNotes =
 ---
 
 <Layout title={`${artifact.title} — ${site.name}`} description={artifact.summary}>
-	<Gate email={site.email} />
-
 	<div class="page">
 		<SiteHeader current="watch" />
 

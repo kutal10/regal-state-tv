@@ -2,13 +2,11 @@
 interface Props {
 	title: string;
 	description?: string;
-	ungated?: boolean;
 }
 
 const {
 	title,
 	description = 'A curated body of questions, investigations, and documentaries by Regal State.',
-	ungated = false,
 } = Astro.props;
 ---
 
@@ -23,18 +21,8 @@ const {
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#0e0b09" />
 		<title>{title}</title>
-		<script is:inline define:vars={{ ungated }}>
+		<script is:inline>
 			(() => {
-				if (!ungated) {
-					try {
-						if (localStorage.getItem('rs_unlocked') !== 'yes') {
-							document.documentElement.setAttribute('data-locked', '');
-						}
-					} catch {
-						document.documentElement.setAttribute('data-locked', '');
-					}
-				}
-
 				try {
 					const raw = localStorage.getItem('rs_progress');
 					const progress = raw ? JSON.parse(raw) : null;
@@ -131,14 +119,6 @@ const {
 	img {
 		display: block;
 		max-width: 100%;
-	}
-
-	[data-locked] body > :not(.gate) {
-		display: none !important;
-	}
-
-	html[data-locked] body {
-		overflow: hidden;
 	}
 
 	.page {

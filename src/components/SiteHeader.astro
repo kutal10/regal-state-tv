@@ -25,15 +25,8 @@ const links = [
 				</a>
 			))
 		}
-		<button type="button" id="lock-button">Lock</button>
 	</nav>
 </header>
-
-<script>
-	document.getElementById('lock-button')?.addEventListener('click', () => {
-		window.dispatchEvent(new CustomEvent('gate:request'));
-	});
-</script>
 
 <style>
 	.site-header {
@@ -72,26 +65,13 @@ const links = [
 		color: var(--soft);
 	}
 
-	.site-nav a,
-	#lock-button {
+	.site-nav a {
 		transition: color 160ms ease;
 	}
 
 	.site-nav a:hover,
-	.site-nav a[aria-current='page'],
-	#lock-button:hover {
+	.site-nav a[aria-current='page'] {
 		color: var(--ink);
-	}
-
-	#lock-button {
-		background: none;
-		border: 0;
-		padding: 0;
-		font: inherit;
-		color: inherit;
-		letter-spacing: inherit;
-		text-transform: inherit;
-		cursor: pointer;
 	}
 
 	@media (max-width: 420px) {
