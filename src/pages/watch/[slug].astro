@@ -107,9 +107,7 @@ const hasNotes =
 
 			<div class="stage-foot">
 				{primaryInquiry && (
-					<a class="back-link" href="/map">
-						{primaryInquiry.question}
-					</a>
+					<p class="inquiry-question">{primaryInquiry.question}</p>
 				)}
 
 				<div class="stage-actions">
@@ -328,16 +326,12 @@ const hasNotes =
 		flex-wrap: wrap;
 	}
 
-	.back-link {
+	.inquiry-question {
+		margin: 0;
 		font-size: 1rem;
 		font-style: italic;
 		color: var(--muted);
 		max-width: 52ch;
-		transition: color 160ms ease;
-	}
-
-	.back-link:hover {
-		color: var(--accent);
 	}
 
 	.stage-actions {
