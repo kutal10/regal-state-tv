@@ -3,19 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../data/site';
 import { pricingTiers } from '../data/pricing';
+
+const waitlistHref = `mailto:${site.email}?subject=${encodeURIComponent('Regal State membership waitlist')}`;
 ---
 
 <Layout
-	title={`Membership Preview — ${site.name}`}
-	description="Preview of planned Regal State membership tiers. Checkout is not live and no payments are accepted."
+	title={`Membership — Coming Soon — ${site.name}`}
+	description="Regal State memberships are coming soon. Preview the planned tiers and join the waitlist by email. No payments are accepted yet."
 >
 	<div class="pricing">
 		<SiteHeader current="pricing" />
 
 		<main class="pricing-main">
 			<header class="intro">
+				<p class="intro-eyebrow mono">Coming soon</p>
 				<h1 class="intro-title">Membership</h1>
-				<p class="intro-note mono">Preview of planned tiers — no checkout or payments are live</p>
+				<p class="intro-note mono">Preview of planned tiers — signup and checkout are not live</p>
 			</header>
 
 			<ul class="tiers">
@@ -38,38 +41,24 @@ import { pricingTiers } from '../data/pricing';
 								))}
 							</ul>
 
-							{tier.optin ? (
-								<div class="tier-optin">
-									<p class="tier-optin-line">{tier.optin.line}</p>
-									<input
-										type="email"
-										name="email"
-										placeholder={tier.optin.placeholder}
-										autocomplete="off"
-										aria-label="Email address (preview only)"
-										disabled
-									/>
-									<button type="button" class="mono tier-optin-submit" disabled>
-										{tier.optin.button}
-									</button>
-									<p class="tier-optin-status mono">Preview only — email signup is not live yet.</p>
-								</div>
-							) : (
-								tier.cta && (
-									<span class="tier-cta mono tier-cta-preview" aria-disabled="true">
-										{tier.cta.label}
-										<span class="tier-cta-note">Coming soon</span>
-									</span>
-								)
-							)}
+							<p class="tier-status mono">
+								{tier.id === 'free' ? 'Free access — coming soon' : 'Coming soon — checkout not live'}
+							</p>
 						</li>
 					))
 				}
 			</ul>
 
-			<p class="mono pricing-footnote">
-				Preview pricing — no payments accepted · Prices in GBP · <a href={`mailto:${site.email}`}>{site.email}</a>
-			</p>
+			<section class="waitlist" aria-labelledby="waitlist-title">
+				<p class="waitlist-eyebrow mono">Waitlist</p>
+				<h2 class="waitlist-title" id="waitlist-title">Memberships are coming soon</h2>
+				<p class="waitlist-copy">
+					No payments are being taken yet. To join the waitlist, email
+					<a href={waitlistHref}>{site.email}</a> with “Waitlist” in the subject line.
+				</p>
+			</section>
+
+			<p class="mono pricing-footnote">Planned pricing — no payments accepted · Prices in GBP</p>
 		</main>
 	</div>
 </Layout>
@@ -85,16 +74,21 @@ import { pricingTiers } from '../data/pricing';
 		display: grid;
 		align-content: center;
 		justify-items: center;
-		gap: clamp(2rem, 4.5vh, 3.4rem);
+		gap: clamp(1.4rem, 3vh, 2.4rem);
 		padding: clamp(1rem, 3vh, 2.4rem) clamp(16px, 3vw, 40px) clamp(2.4rem, 6vh, 4.4rem);
 	}
 
 	.intro {
 		display: grid;
 		justify-items: center;
-		gap: 0.75rem;
+		gap: 0.55rem;
 		max-width: 62ch;
 		text-align: center;
+	}
+
+	.intro-eyebrow {
+		margin: 0;
+		color: var(--accent-ink);
 	}
 
 	.intro-title {
@@ -108,7 +102,7 @@ import { pricingTiers } from '../data/pricing';
 
 	.intro-note {
 		margin: 0;
-		color: var(--accent-ink);
+		color: var(--soft);
 		font-size: 0.62rem;
 		text-align: center;
 	}
@@ -226,136 +220,62 @@ import { pricingTiers } from '../data/pricing';
 		background: var(--accent);
 	}
 
-	.tier-cta {
-		display: block;
-		padding: 0.85rem 1rem;
-		border: 1px solid var(--hairline-strong);
-		color: var(--ink);
-		text-align: center;
-		transition:
-			background-color 180ms ease,
-			border-color 180ms ease,
-			color 180ms ease;
-	}
-
-	.tier-optin {
-		display: grid;
-		align-content: start;
-		gap: 0.7rem;
-	}
-
-	.tier-optin-line {
+	.tier-status {
 		margin: 0;
-		font-size: 0.94rem;
-		line-height: 1.45;
-		color: var(--muted);
-	}
-
-	.tier-optin input {
-		width: 100%;
-		padding: 0.75rem 0.85rem;
-		border: 1px solid var(--hairline-strong);
-		background: rgba(14, 11, 9, 0.55);
-		color: var(--ink);
-		font-family: var(--mono);
-		font-size: 0.78rem;
-		letter-spacing: 0.04em;
-	}
-
-	.tier-optin input::placeholder {
-		color: var(--soft);
-	}
-
-	.tier-optin input[disabled] {
-		opacity: 0.55;
-		cursor: not-allowed;
-	}
-
-	.tier-optin input:focus {
-		outline: none;
-		border-color: var(--accent);
-	}
-
-	.tier-optin-submit {
 		padding: 0.85rem 1rem;
-		border: 1px solid var(--hairline-strong);
-		background: transparent;
-		color: var(--ink);
-		cursor: pointer;
-		transition:
-			background-color 180ms ease,
-			border-color 180ms ease,
-			color 180ms ease;
+		border: 1px dashed var(--hairline-strong);
+		color: var(--muted);
+		text-align: center;
 	}
 
-	.tier-optin-submit:hover {
-		background: var(--ink);
-		border-color: var(--ink);
-		color: var(--bg);
-	}
-
-	.tier-optin-submit[disabled] {
-		cursor: default;
-		opacity: 0.5;
-	}
-
-	.tier-optin-status {
-		margin: 0.1rem 0 0;
+	.tier-featured .tier-status {
+		border-color: var(--accent);
+		background: rgba(207, 116, 64, 0.14);
 		color: var(--accent-ink);
-		font-size: 0.6rem;
+	}
+
+	.waitlist {
+		display: grid;
+		justify-items: center;
+		gap: 0.5rem;
+		width: 100%;
+		max-width: 680px;
+		padding: clamp(1rem, 2vw, 1.4rem) clamp(1.1rem, 2.4vw, 1.8rem);
+		border: 1px solid rgba(207, 116, 64, 0.34);
+		background: rgba(207, 116, 64, 0.07);
+		text-align: center;
+	}
+
+	.waitlist-eyebrow {
+		margin: 0;
+		color: var(--accent-ink);
+	}
+
+	.waitlist-title {
+		margin: 0;
+		font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+		font-weight: 400;
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+	}
+
+	.waitlist-copy {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.95rem;
 		line-height: 1.5;
 	}
 
-	.tier-cta:hover {
-		background: var(--ink);
-		border-color: var(--ink);
-		color: var(--bg);
-	}
-
-	.tier-featured .tier-cta {
-		border-color: var(--accent);
-		background: rgba(207, 116, 64, 0.14);
+	.waitlist-copy a {
 		color: var(--accent-ink);
-	}
-
-	.tier-featured .tier-cta:hover {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--bg);
-	}
-
-	.tier-cta-preview,
-	.tier-cta-preview:hover {
-		border-style: dashed;
-		background: transparent;
-		color: var(--muted);
-		cursor: default;
-	}
-
-	.tier-featured .tier-cta-preview,
-	.tier-featured .tier-cta-preview:hover {
-		background: rgba(207, 116, 64, 0.14);
-		border-color: var(--accent);
-		color: var(--accent-ink);
-	}
-
-	.tier-cta-note {
-		display: block;
-		margin-top: 0.3rem;
-		font-size: 0.52rem;
-		letter-spacing: 0.12em;
-		opacity: 0.8;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.pricing-footnote {
 		margin: 0;
 		color: var(--soft);
 		text-align: center;
-	}
-
-	.pricing-footnote a {
-		text-decoration: underline;
-		text-underline-offset: 2px;
 	}
 
 	@media (max-width: 900px) {
