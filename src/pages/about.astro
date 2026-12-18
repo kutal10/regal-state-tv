@@ -12,12 +12,20 @@ import { site } from '../data/site';
 		<SiteHeader current="about" />
 
 		<main class="about-main">
-			<p class="about-copy">
-				Regal State is a pre-launch documentary project operated by Rahul as a sole trader in the
-				United Kingdom. It is an independent publication, separate from any other employment or
-				business, and memberships are not yet open. For questions or complaints, contact
-				<a href={`mailto:${site.email}`}>{site.email}</a>.
-			</p>
+			<div class="about-copy">
+				<p>
+					Regal State is a pre-launch documentary project operated by Rahul as a sole trader in the
+					United Kingdom.
+				</p>
+				<p>
+					It is an independent publication, separate from any other employment or business, and
+					memberships are not yet open.
+				</p>
+				<p>
+					For questions or complaints, contact
+					<a href={`mailto:${site.email}`}>{site.email}</a>.
+				</p>
+			</div>
 		</main>
 	</div>
 </Layout>
@@ -36,13 +44,22 @@ import { site } from '../data/site';
 	}
 
 	.about-copy {
-		max-width: 62ch;
-		margin: 0;
+		display: grid;
+		gap: 1.05rem;
+		width: min(100%, 46ch);
 		color: var(--muted);
-		font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-		line-height: 1.65;
-		text-align: center;
+		font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+		line-height: 1.55;
+		text-align: left;
 		text-wrap: pretty;
+	}
+
+	.about-copy p {
+		margin: 0;
+	}
+
+	.about-copy p:first-child {
+		color: var(--ink);
 	}
 
 	.about-copy a {
