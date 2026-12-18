@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 ---
 
@@ -28,13 +29,15 @@ import { site } from '../data/site';
 				</p>
 			</div>
 		</main>
+
+		<SiteFooter />
 	</div>
 </Layout>
 
 <style>
 	.about {
 		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr) auto;
 		min-height: 100svh;
 	}
 

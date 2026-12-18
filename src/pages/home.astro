@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import QuoteMarquee from '../components/QuoteMarquee.astro';
 import { site } from '../data/site';
 ---
@@ -38,6 +39,8 @@ import { site } from '../data/site';
 				<a class="mono explore-link" href="/pricing">Explore Access Tiers</a>
 			</div>
 		</main>
+
+		<SiteFooter />
 	</div>
 </Layout>
 

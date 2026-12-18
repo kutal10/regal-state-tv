@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 import { pricingTiers } from '../data/pricing';
 
@@ -63,6 +64,8 @@ const waitlistHref = `mailto:${site.email}?subject=${encodeURIComponent('Regal S
 
 			<p class="mono pricing-footnote">Planned pricing — no payments accepted · Prices in GBP</p>
 		</main>
+
+		<SiteFooter />
 	</div>
 </Layout>
 

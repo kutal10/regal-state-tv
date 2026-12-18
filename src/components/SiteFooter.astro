@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<p class="mono">© {year} Regal State. All rights reserved.</p>
+</footer>
+
+<style>
+	.site-footer {
+		padding: 0 clamp(16px, 3vw, 40px) clamp(14px, 2vh, 20px);
+		text-align: center;
+	}
+
+	.site-footer p {
+		margin: 0;
+		color: var(--soft);
+		font-size: 0.56rem;
+		letter-spacing: 0.08em;
+	}
+</style>

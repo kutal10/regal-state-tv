@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import {
 	site,
 	artifacts,
@@ -90,6 +91,8 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 				}
 			</ul>
 		</main>
+
+		<SiteFooter />
 	</div>
 </Layout>
 
