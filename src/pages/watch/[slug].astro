@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import {
 	site,
@@ -122,8 +121,6 @@ const hasNotes =
 				</div>
 			</div>
 		</main>
-
-		<SiteFooter email={site.email} instagram={site.instagram} youtube={site.youtube} />
 	</div>
 
 	{hasNotes && (

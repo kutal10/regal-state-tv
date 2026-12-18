@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 import { pricingTiers } from '../data/pricing';
 ---
@@ -75,8 +74,6 @@ import { pricingTiers } from '../data/pricing';
 
 			<p class="mono pricing-footnote">Prices in GBP · Cancel anytime · Founding seats are capped</p>
 		</main>
-
-		<SiteFooter email={site.email} instagram={site.instagram} youtube={site.youtube} />
 	</div>
 </Layout>
 
