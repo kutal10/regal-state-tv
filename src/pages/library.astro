@@ -48,8 +48,6 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 		<SiteHeader current="library" />
 
 		<main class="sheet">
-			<p class="sheet-note mono">Placeholder library — sample titles and artwork for layout preview</p>
-
 			<nav class="filters" aria-label="Filter the library">
 				{
 					filters.map((filter) => (
@@ -115,15 +113,8 @@ const filters: { id: FilterId; label: string; count: number }[] = [
 <style>
 	.sheet {
 		display: grid;
-		grid-template-rows: auto auto minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
 		min-height: 0;
-	}
-
-	.sheet-note {
-		margin: 0;
-		padding: clamp(10px, 1.4vw, 14px) clamp(16px, 3vw, 40px) 0;
-		color: var(--accent-ink);
-		font-size: 0.58rem;
 	}
 
 	.filters {
